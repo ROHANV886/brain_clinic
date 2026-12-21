@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Brain Clinic's Autism &amp; Rehabilitation Centre in Pratap Vihar, Ghaziabad. Child-focused occupational, speech, ABA, special education and rehabilitation therapies.">
+  <meta name="theme-color" content="#fff9f2">
+  <title>{% block title %}Brain Clinic | Little Steps, Big Possibilities{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🧠%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'clinic/css/main.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="prog" aria-hidden="true"></div>
+
+  {% include 'clinic/components/_topbar.html' %}
+  {% include 'clinic/components/_header.html' %}
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'clinic/components/_footer.html' %}
+  {% include 'clinic/components/_floating_cta.html' %}
+  {% include 'clinic/components/_admin_portal.html' %}
+  {% include 'clinic/components/_parent_portal.html' %}
+
+  <script src="{% static 'clinic/js/main.js' %}"></script>
+  <script src="{% static 'clinic/js/mock_api.js' %}"></script>
+  <script src="{% static 'clinic/js/admin_portal.js' %}"></script>
+  <script src="{% static 'clinic/js/parent_portal.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

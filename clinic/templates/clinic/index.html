@@ -1,0 +1,17 @@
+{% extends 'clinic/base.html' %}
+
+{% block content %}
+  {% include 'clinic/components/_hero.html' %}
+
+  <section class="ticker">
+    <div>✨ KINDNESS FIRST <b>•</b> INDIVIDUAL CARE <b>•</b> FAMILY PARTNERSHIP <b>•</b> CELEBRATING PROGRESS <b>•</b> KINDNESS FIRST <b>•</b> INDIVIDUAL CARE <b>•</b></div>
+  </section>
+
+  {% include 'clinic/components/_about.html' %}
+  {% include 'clinic/components/_services.html' %}
+  {% include 'clinic/components/_journey.html' %}
+  {% include 'clinic/components/_team.html' %}
+  {% include 'clinic/components/_faq.html' %}
+  {% include 'clinic/components/_appointment.html' %}
+  {% include 'clinic/components/_footer.html' %}
+{% endblock %}

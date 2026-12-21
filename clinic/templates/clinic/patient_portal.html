@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parent Portal | Brain Clinic</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #fffaf4; --card: #fff; --ink: #263342; --muted: #65717d; --coral: #c4523b; --mint: #dff3e9; --bd: #ece6de; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "DM Sans", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .top { padding: 18px 6vw; background: #fff; border-bottom: 1px solid var(--bd); display: flex; justify-content: space-between; align-items: center; }
+    .top a { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 14px; }
+    .brand { font-family: "Nunito", sans-serif; font-size: 19px; font-weight: 800; }
+    .wrap { max-width: 860px; margin: 36px auto; padding: 0 20px 60px; }
+    h1 { font-family: "Nunito", sans-serif; font-size: 28px; margin: 0 0 6px; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    .search-box { background: var(--card); border: 1px solid var(--bd); border-radius: 18px; padding: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .search-box input { flex: 1; min-width: 220px; padding: 12px 14px; border: 1px solid #d9d2c8; border-radius: 10px; font-size: 15px; outline: none; }
+    .search-box input:focus { border-color: var(--coral); }
+    .btn { background: var(--coral); color: #fff; border: 0; border-radius: 10px; padding: 12px 22px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .btn:hover { opacity: .92; }
+    .card { background: var(--card); border: 1px solid var(--bd); border-radius: 18px; padding: 22px; margin-top: 20px; }
+    .card h2 { font-family: "Nunito", sans-serif; font-size: 18px; margin: 0 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 16px; }
+    .stat { background: var(--bg); border: 1px solid var(--bd); border-radius: 14px; padding: 14px 16px; }
+    .stat small { display: block; color: var(--muted); font-size: 12px; }
+    .stat b { font-size: 22px; font-family: "Nunito", sans-serif; }
+    .stat.due b { color: var(--coral); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--bd); }
+    th { font-size: 12px; text-transform: uppercase; color: var(--muted); letter-spacing: .05em; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; background: var(--mint); color: #25573f; }
+    .badge.sched { background: #e2efff; color: #214a7a; }
+    .badge.canc { background: #ffe5ee; color: #8c2640; }
+    .empty { background: var(--card); border: 1px dashed #d9d2c8; border-radius: 16px; padding: 28px; text-align: center; margin-top: 20px; color: var(--muted); }
+    .tbl-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a href="/" class="brand">Brain Clinic</a>
+    <a href="/">← Back to Website</a>
+  </header>
+
+  <main class="wrap">
+    <h1>Parent &amp; Patient Portal</h1>
+    <p class="sub">Apna registered 10-digit mobile number daal kar sessions, payments aur pending dues dekhein.</p>
+
+    <form class="search-box" method="get" action="/patient/">
+      <input type="tel" name="phone" value="{{ phone }}" placeholder="Enter registered mobile number (e.g. 9876543210)" required>
+      <button class="btn" type="submit">Check Status</button>
+    </form>
+
+    {% if searched %}
+      {% if patient %}
+        <div class="card">
+          <h2>{{ patient.name }} {% if patient.age %}<small style="color:#65717d;font-weight:500;">({{ patient.age }})</small>{% endif %}</h2>
+          <div style="font-size:14px;color:#65717d;">
+            Parent: <b style="color:#263342;">{{ patient.parent }}</b> ·
+            Therapy: <b style="color:#263342;">{{ patient.therapy|default:"General" }}</b> ·
+            Fee/Session: <b style="color:#263342;">Rs. {{ patient.fee }}</b>
+          </div>
+
+          <div class="grid">
+            <div class="stat"><small>Sessions Done</small><b>{{ completed_count }}</b></div>
+            <div class="stat"><small>Total Billed</small><b>Rs. {{ billed }}</b></div>
+            <div class="stat"><small>Total Paid</small><b>Rs. {{ paid }}</b></div>
+            <div class="stat {% if due > 0 %}due{% endif %}">
+              <small>Pending Due</small>
+              <b>{% if due > 0 %}Rs. {{ due }}{% else %}Settled{% endif %}</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Appointments &amp; Sessions</h2>
+          {% if appointments %}
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Time</th><th>Therapy</th><th>Therapist</th><th>Status</th></tr></thead>
+                <tbody>
+                  {% for a in appointments %}
+                  <tr>
+                    <td>{{ a.date }}</td>
+                    <td>{{ a.time|default:"—" }}</td>
+                    <td>{{ a.therapy|default:"—" }}</td>
+                    <td>{{ a.therapist|default:"—" }}</td>
+                    <td>
+                      <span class="badge {% if a.status == 'Scheduled' %}sched{% elif a.status == 'Cancelled' or a.status == 'No-show' %}canc{% endif %}">
+                        {{ a.status }}
+                      </span>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <p class="sub" style="margin:0;">Abhi koi appointment record nahi hai.</p>
+          {% endif %}
+        </div>
+
+        <div class="card">
+          <h2>Payment History</h2>
+          {% if payments %}
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Amount</th><th>Mode</th><th>For</th></tr></thead>
+                <tbody>
+                  {% for p in payments %}
+                  <tr>
+                    <td>{{ p.date }}</td>
+                    <td><b>Rs. {{ p.amount }}</b></td>
+                    <td>{{ p.mode }}</td>
+                    <td>{{ p.paid_for|default:"—" }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <p class="sub" style="margin:0;">Abhi koi payment record nahi hai.</p>
+          {% endif %}
+        </div>
+      {% else %}
+     <div class="empty">
+  No patient record found for this mobile number (<b>{{ phone }}</b>).<br>
+  Please check the registered number or call the clinic at: <b>+91 85869 12788</b>
+</div>
+      {% endif %}
+    {% endif %}
+  </main>
+</body>
+</html>
