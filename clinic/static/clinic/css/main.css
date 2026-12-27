@@ -459,3 +459,14 @@ h1 em,h2 span{color:#c4523b;font-style:normal}
 .pp-pay-item:last-child { border-bottom: 0; }
 .pp-badge { font-size: 11px; padding: 3px 9px; border-radius: 4px; background: #f2f2f2; border: 1px solid #e5e5e5; font-weight: 600; color: #0a0a0a; }
 @media (max-width: 780px) { .pp-grid { grid-template-columns: 1fr; } }
+.team-avatar {
+  overflow: hidden;
+}
+
+.team-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
