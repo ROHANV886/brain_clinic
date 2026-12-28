@@ -1,0 +1,90 @@
+/* Services */
+
+.services {background:#fff8f0}
+
+.service-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+.service-card {padding:26px;border-radius:23px;min-height:260px;display:flex;flex-direction:column;transition:.25s transform}
+
+.service-card:hover {transform:translateY(-6px)}
+
+.c-peach {background:#ffe7dc}
+
+.c-blue {background:#e3efff}
+
+.c-yellow {background:#fff1c9}
+
+.c-lilac {background:#eee7ff}
+
+.c-mint {background:#e1f2e8}
+
+.c-pink {background:#ffe8ef}
+
+.service-top {display:flex;justify-content:space-between;align-items:center}
+
+.service-top span {font-size:30px}
+
+.service-top small {font-size:12px;color:#5f6a73}
+
+.service-card h3 {font-size:22px;margin:20px 0 8px}
+
+.service-card p {font-size:13px;color:#5e6973;line-height:1.75}
+
+.service-card a {margin-top:auto;text-decoration:none;font-size:12px;font-weight:800;color:var(--ink);display:flex;justify-content:space-between;border-top:1px solid #26334220;padding-top:14px}
+
+.disclaimer {font-size:12px;color:#5f6a73;margin-top:20px}
+
+.finder {margin-top:40px;padding:28px;border-radius:24px;background:#fff;border:1px dashed #e5c9bd}
+
+.finder h3 {margin-bottom:4px;font-size:22px}
+
+.finder>p {font-size:14px;color:var(--muted)}
+
+.chips {display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+
+.chips button {font:700 13px "Nunito",sans-serif;padding:10px 16px;border-radius:30px;border:1px solid #e5c9bd;background:var(--cream);color:var(--ink);cursor:pointer;min-height:38px}
+
+.chips button[aria-pressed=true] {background:#c4523b;color:#fff;border-color:#c4523b}
+
+.finder-out {font-size:14px;min-height:24px}
+
+.finder-out a {color:#b84a34;font-weight:800;margin-left:8px}
+
+.service-card {transition:transform .2s ease,box-shadow .2s ease}
+
+@media(max-width:680px){
+.service-grid {grid-template-columns:1fr 1fr;gap:11px}
+.service-card {padding:18px;min-height:275px}
+.service-card h3 {font-size:18px}
+}
+
+@media(max-width:390px){
+.service-grid {grid-template-columns:1fr}
+.service-card {min-height:220px}
+}
+
+:root[data-theme="dark"] .services {background:#161d24}
+
+:root[data-theme="dark"] .finder {background:#222c35;border-color:#33414d}
+
+:root[data-theme="dark"] .c-peach {background:#3a2a26}
+
+:root[data-theme="dark"] .c-blue {background:#243342}
+
+:root[data-theme="dark"] .c-yellow {background:#3a3522}
+
+:root[data-theme="dark"] .c-lilac {background:#2e2a3f}
+
+:root[data-theme="dark"] .c-mint {background:#243a2f}
+
+:root[data-theme="dark"] .c-pink {background:#3a2630}
+
+:root[data-theme="dark"] .service-card p {color:#b4c0c9}
+
+:root[data-theme="dark"] .chips button {background:#1b232b;border-color:#3a4650;color:#e9eef2}
+
+:root[data-theme="dark"] .disclaimer, :root[data-theme="dark"] .service-top small {color:#9aa8b3}
+
+:root[data-theme="dark"] .finder-out a {color:#f19a83}
+
+:root[data-theme="dark"] .finder {border-color:#2e3a45}

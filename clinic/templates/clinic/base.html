@@ -30,10 +30,26 @@
   {% include 'clinic/components/_admin_portal.html' %}
   {% include 'clinic/components/_parent_portal.html' %}
 
-  <script src="{% static 'clinic/js/main.js' %}"></script>
-  <script src="{% static 'clinic/js/mock_api.js' %}"></script>
-  <script src="{% static 'clinic/js/admin_portal.js' %}"></script>
-  <script src="{% static 'clinic/js/parent_portal.js' %}"></script>
-  {% block extra_js %}{% endblock %}
+ <script src="{% static 'clinic/js/main.js' %}" defer></script>
+
+<script src="{% static 'clinic/js/theme.js' %}" defer></script>
+
+<script src="{% static 'clinic/js/header.js' %}" defer></script>
+
+<script src="{% static 'clinic/js/services.js' %}" defer></script>
+
+<script src="{% static 'clinic/js/appointment.js' %}" defer></script>
+
+<script src="{% static 'clinic/js/footer.js' %}" defer></script>
+
+<script src="{% static 'clinic/js/about.js' %}" defer></script>
+
+<!-- Staff Admin Portal -->
+<script src="{% static 'clinic/js/admin_portal.js' %}" defer></script>
+
+<!-- Parent Portal -->
+<script src="{% static 'clinic/js/parent_portal.js' %}" defer></script>
+
+{% block extra_js %}{% endblock %}
 </body>
 </html>

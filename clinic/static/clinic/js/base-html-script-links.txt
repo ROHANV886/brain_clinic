@@ -1,0 +1,8 @@
+{% load static %}
+<script src="{% static 'clinic/js/main.js' %}" defer></script>
+<script src="{% static 'clinic/js/theme.js' %}" defer></script>
+<script src="{% static 'clinic/js/header.js' %}" defer></script>
+<script src="{% static 'clinic/js/services.js' %}" defer></script>
+<script src="{% static 'clinic/js/appointment.js' %}" defer></script>
+<script src="{% static 'clinic/js/footer.js' %}" defer></script>
+<script src="{% static 'clinic/js/about.js' %}" defer></script>

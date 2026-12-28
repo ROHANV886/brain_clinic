@@ -1,0 +1,31 @@
+/* Faq */
+
+.faq>div:first-child>p {color:var(--muted);font-size:15px;line-height:1.9}
+
+.faq {background:white;display:grid;grid-template-columns:.8fr 1.2fr;gap:10%}
+
+.faq>div:first-child>p {max-width:350px}
+
+.faq .text-link {display:inline-block;margin-top:12px}
+
+.accordion details {border-bottom:1px solid #ece8e1;padding:18px 0}
+
+.accordion summary {cursor:pointer;list-style:none;font:800 15px "Nunito",sans-serif;display:flex;justify-content:space-between;gap:15px}
+
+.accordion summary::-webkit-details-marker {display:none}
+
+.accordion summary span {font-size:20px;color:#b84a34}
+
+.accordion details[open] summary span {transform:rotate(45deg)}
+
+.accordion details p {color:var(--muted);font-size:13px;line-height:1.8;padding:10px 30px 0 0;margin:0}
+
+@media(max-width:680px){
+.faq {grid-template-columns:1fr;gap:35px}
+}
+
+:root[data-theme="dark"] .faq {background:#1b232b}
+
+:root[data-theme="dark"] .accordion summary span {color:#f19a83}
+
+:root[data-theme="dark"] .accordion details {border-color:#2e3a45}

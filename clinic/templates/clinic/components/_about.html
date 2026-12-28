@@ -1,17 +1,87 @@
+{% load static %}
+
 <section class="intro section" id="about">
+
   <div class="section-tag">A LITTLE ABOUT US</div>
+
   <div class="intro-grid">
-    <h2>Growing together,<br><span>at their own pace.</span></h2>
-    <div>
-      <p>Brain Clinic's Autism And Rehabilitation is a dedicated centre supporting children with autism spectrum disorder and developmental needs, along with adults requiring physiotherapy and rehabilitation.</p>
-      <p>We focus on thoughtful, individualized support that encourages communication, learning, movement and greater independence — while keeping families part of the journey.</p>
-      <a class="text-link" href="#appointment">Let's talk about your goals <span>↗</span></a>
+
+    <!-- Doctor Image -->
+    <div class="about-photo">
+      <img src="{% static 'clinic/images/about2.jpeg' %}"
+           alt="Dr. Rashmi Saraswat"
+           loading="lazy">
+
+      <div class="about-doctor">
+        <h3>Dr. Rashmi Saraswat</h3>
+        <span>Founder &amp; Director</span>
+        <p>Senior Occupational Therapist &amp; Neuro Rehabilitation Specialist</p>
+      </div>
     </div>
+
+    <!-- About Content -->
+    <div class="about-content">
+
+      <h2>Growing together,<br>
+        <span>at their own pace.</span>
+      </h2>
+
+      <p>
+        Brain Clinic's Autism And Rehabilitation is a dedicated
+        centre providing specialized care for children with autism
+        spectrum disorder and developmental conditions, along with
+        professional physiotherapy services for adults.
+      </p>
+
+      <p>
+        We focus on structured and individualized therapeutic
+        programs that improve communication, behavior, mobility,
+        strength and functional independence.
+      </p>
+
+      <p>
+        Our multidisciplinary team provides behavioral, speech
+        and occupational therapy for children, alongside
+        physiotherapy and rehabilitation support for adults.
+        We believe in compassionate, evidence-based care while
+        keeping families part of every step.
+      </p>
+
+      <a class="text-link" href="#appointment">
+        Let's talk about your goals <span>↗</span>
+      </a>
+
+    </div>
+
   </div>
+
+  <!-- Existing Values -->
   <div class="values">
-    <article><span class="value-icon peach">♡</span><b>Child-centred care</b><small>Respecting each child's strengths, pace and needs.</small></article>
-    <article><span class="value-icon mint">✿</span><b>Personalized plans</b><small>Support shaped around individual goals.</small></article>
-    <article><span class="value-icon lilac">☀</span><b>Family partnership</b><small>Working with parents at every step.</small></article>
-    <article><span class="value-icon yellow">✦</span><b>Meaningful progress</b><small>Noticing and celebrating the little wins.</small></article>
+
+    <article>
+      <span class="value-icon peach">♡</span>
+      <b>Child-centred care</b>
+      <small>Respecting each child's strengths, pace and needs.</small>
+    </article>
+
+    <article>
+      <span class="value-icon mint">✿</span>
+      <b>Personalized plans</b>
+      <small>Support shaped around individual goals.</small>
+    </article>
+
+    <article>
+      <span class="value-icon lilac">☀</span>
+      <b>Family partnership</b>
+      <small>Working with parents at every step.</small>
+    </article>
+
+    <article>
+      <span class="value-icon yellow">✦</span>
+      <b>Meaningful progress</b>
+      <small>Noticing and celebrating the little wins.</small>
+    </article>
+
   </div>
+
 </section>

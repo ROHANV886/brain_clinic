@@ -1,16 +1,116 @@
 <section class="appointment section" id="appointment">
+
   <div class="appointment-copy">
+
     <div class="section-tag">WE'RE HERE TO LISTEN</div>
+
     <h2>Let's take the<br><span>next step together.</span></h2>
+
     <p>Share a few details and the clinic team can get back to you to discuss an appointment.</p>
-    <div class="contact-line"><span>📞</span><div><small>CALL US</small><a href="tel:+918586912788">+91 85869 12788</a><a href="tel:+919310683639">+91 93106 83639</a></div></div>
-    <div class="contact-line"><span>✉️</span><div><small>EMAIL</small><a href="mailto:brainclinicrehab@gmail.com">brainclinicrehab@gmail.com</a></div></div>
-    <div class="contact-line"><span>📍</span><div><small>VISIT US</small><p>N 227 F, N Block, 1st Floor,<br>Sector 12, Pratap Vihar, Ghaziabad</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Brain+Clinic+Pratap+Vihar+Ghaziabad" target="_blank" rel="noopener">Open in Google Maps ↗</a></div></div>
+
+    <div class="contact-line">
+      <span>📞</span>
+      <div>
+        <small>CALL US</small>
+        <a href="tel:+918586912788">+91 85869 12788</a>
+        <a href="tel:+919310683639">+91 93106 83639</a>
+      </div>
+    </div>
+
+    <div class="contact-line">
+      <span>✉️</span>
+      <div>
+        <small>EMAIL</small>
+        <a href="mailto:brainclinicrehab@gmail.com">
+          brainclinicrehab@gmail.com
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-line">
+      <span>📍</span>
+      <div>
+        <small>VISIT US</small>
+        <p>
+          N 227 F, N Block, 1st Floor,<br>
+          Sector 12, Pratap Vihar, Ghaziabad
+        </p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Brain+Clinic+Pratap+Vihar+Ghaziabad"
+           target="_blank" rel="noopener">
+          Open in Google Maps ↗
+        </a>
+      </div>
+    </div>
+
   </div>
+
   <form class="booking-form" id="bookingForm">
+
     {% csrf_token %}
+
     <h3>Appointment enquiry</h3>
+
     <p>Fields marked * are required.</p>
-    <label>Parent / Guardian name *<input name="parent" required placeholder="Your full name"></label>
-    <label>Child / Patient name<input name="patient" placeholder="Name"></label>
-    <label>Phone number *<input name="phone" required type="tel" pattern="[0-9+\s\-]{10,15}" placeholder="10-digit
+
+    <label>
+      Parent / Guardian name *
+      <input name="parent" required placeholder="Your full name">
+    </label>
+
+    <label>
+      Child / Patient name
+      <input name="patient" placeholder="Name">
+    </label>
+
+    <label>
+      Phone number *
+      <input name="phone"
+             required
+             type="tel"
+             pattern="[0-9+\s\-]{10,15}"
+             placeholder="10-digit mobile number">
+    </label>
+
+    <label>
+      Service you're interested in *
+
+      <select name="service" required>
+        <option value="">Choose a service</option>
+        <option>Occupational Therapy</option>
+        <option>Speech Therapy</option>
+        <option>ABA Therapy</option>
+        <option>Special Education</option>
+        <option>Physiotherapy</option>
+        <option>Oral Placement Therapy</option>
+        <option>Not sure — need guidance</option>
+      </select>
+
+    </label>
+
+    <label>
+      Preferred date
+      <input type="date" name="date" id="dateInput">
+    </label>
+
+    <label>
+      Anything you'd like us to know?
+      <textarea name="message"
+                rows="3"
+                placeholder="A short note (optional)"></textarea>
+    </label>
+
+    <button class="btn btn-primary submit-btn" type="submit">
+      Send enquiry on WhatsApp <span>→</span>
+    </button>
+
+    <small class="form-note">
+      This form opens WhatsApp with your enquiry pre-filled.
+    </small>
+
+    <div class="form-status"
+         role="status"
+         aria-live="polite"></div>
+
+  </form>
+
+</section>
