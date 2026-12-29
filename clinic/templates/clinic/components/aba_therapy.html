@@ -1,0 +1,125 @@
+{% extends "clinic/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'clinic/css/occupational_therapy.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="ot-banner">
+  <div class="ot-wrap">
+    <h1>ABA Therapy</h1>
+    <p class="ot-breadcrumb"><a href="/">Home</a> / <span>ABA Therapy</span></p>
+  </div>
+</section>
+
+<section class="section ot-intro">
+  <div class="ot-wrap ot-grid-2">
+    <div class="ot-photo">
+<img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80" alt="ABA Therapy session at Brain Clinic">    </div>
+    <div class="ot-copy">
+      <h2>ABA <span>Therapy</span></h2>
+      <p>
+        ABA Therapy (Applied Behavior Analysis) is a structured, evidence-based intervention designed to improve behavior, communication, and learning skills in children and adults. It is widely used to support individuals with autism and developmental challenges.
+      </p>
+      <p>
+        At our center, therapy sessions are carefully planned to develop positive behaviors, reduce challenging actions, and strengthen social and daily living skills. The approach ensures measurable progress, improved independence, and meaningful participation in life.
+      </p>
+      <ul class="ot-points">
+        <li>Evidence-based behavioral approach</li>
+        <li>Personalized intervention programs</li>
+        <li>Suitable for children &amp; adolescents</li>
+        <li>Improves learning &amp; social skills</li>
+      </ul>
+      <p>
+        The therapy is conducted by trained behavior therapists in a supportive setting, making it one of the most effective solutions for enhancing communication, adaptive behavior, and overall developmental growth.
+      </p>
+      <a href="/#appointment" class="btn btn-primary">Book a Visit <span>↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section ot-benefits">
+  <div class="ot-wrap">
+    <div class="ot-center-head">
+      <h2>Benefits &amp; When <span>ABA Therapy</span> Is Needed</h2>
+      <p>Understanding the signs, advantages, and importance of early behavioral intervention</p>
+    </div>
+
+    <div class="ot-cards-3">
+      <article class="ot-card c-mint">
+        <h3>Key Benefits</h3>
+        <ul>
+          <li>Improves communication skills</li>
+          <li>Reduces challenging behaviors</li>
+          <li>Builds social interaction skills</li>
+          <li>Enhances focus and learning</li>
+          <li>Encourages independence</li>
+        </ul>
+      </article>
+
+      <article class="ot-card c-peach">
+        <h3>Common Signs</h3>
+        <ul>
+          <li>Difficulty following instructions</li>
+          <li>Limited social interaction</li>
+          <li>Repetitive behaviors</li>
+          <li>Delayed communication skills</li>
+          <li>Behavioral outbursts</li>
+        </ul>
+      </article>
+
+      <article class="ot-card c-blue">
+        <h3>Who Should Consider?</h3>
+        <ul>
+          <li>Children with autism spectrum disorder</li>
+          <li>Individuals with behavioral challenges</li>
+          <li>Children with learning delays</li>
+          <li>Those struggling with social skills</li>
+          <li>Anyone needing structured behavior support</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section ot-faq">
+  <div class="ot-wrap ot-faq-wrap">
+    <div class="ot-center-head">
+      <h2>Frequently Asked <span>Questions</span></h2>
+    </div>
+
+    <div class="ot-accordion">
+      <details open>
+        <summary>What is ABA Therapy and how does it help? <span>+</span></summary>
+        <p>ABA (Applied Behavior Analysis) Therapy uses positive reinforcement and structured activities to build helpful communication, learning, and social skills while reducing challenging behaviors.</p>
+      </details>
+
+      <details>
+        <summary>Who can benefit from ABA Therapy? <span>+</span></summary>
+        <p>Children on the autism spectrum, as well as children and adolescents with developmental, behavioral, or learning delays, can benefit from individualized ABA programs.</p>
+      </details>
+
+      <details>
+        <summary>How are ABA therapy sessions conducted? <span>+</span></summary>
+        <p>Sessions are one-on-one and goal-driven, combining play, structured tasks, and positive reinforcement tailored to each child's strengths and pace.</p>
+      </details>
+
+      <details>
+        <summary>How long does ABA Therapy take? <span>+</span></summary>
+        <p>The duration depends on individual goals, age, and session frequency. Regular progress tracking helps therapists adjust the plan as milestones are achieved.</p>
+      </details>
+
+      <details>
+        <summary>Is ABA Therapy safe for children? <span>+</span></summary>
+        <p>Yes, modern ABA therapy is gentle, child-friendly, and focuses on positive reinforcement in a supportive environment.</p>
+      </details>
+
+      <details>
+        <summary>How can I book an ABA Therapy consultation? <span>+</span></summary>
+        <p>You can book an initial assessment by clicking the "Book a Visit" button above or calling our clinic directly.</p>
+      </details>
+    </div>
+  </div>
+</section>
+{% endblock %}

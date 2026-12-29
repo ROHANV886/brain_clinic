@@ -4,19 +4,84 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Brain Clinic's Autism &amp; Rehabilitation Centre in Pratap Vihar, Ghaziabad. Child-focused occupational, speech, ABA, special education and rehabilitation therapies.">
-  <meta name="theme-color" content="#fff9f2">
-  <title>{% block title %}Brain Clinic | Little Steps, Big Possibilities{% endblock %}</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🧠%3C/text%3E%3C/svg%3E">
+
+  <!-- Primary SEO -->
+  <title>{% block title %}Brain Clinic | Autism &amp; Rehabilitation Centre in Ghaziabad{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Brain Clinic's Autism &amp; Rehabilitation Centre in Pratap Vihar, Ghaziabad. Child-focused occupational, speech, ABA, special education, oral placement and physiotherapy services.{% endblock %}">
+  <meta name="keywords" content="Brain Clinic Ghaziabad, autism centre Pratap Vihar, occupational therapy Ghaziabad, speech therapy, ABA therapy, special education, physiotherapy, oral placement therapy, neuro rehabilitation, Dr. Rashmi Saraswat">
+  <meta name="author" content="Brain Clinic - Autism &amp; Rehabilitation Centre">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+  <!-- Geo / Local SEO (Ghaziabad) -->
+  <meta name="geo.region" content="IN-UP">
+  <meta name="geo.placename" content="Pratap Vihar, Ghaziabad">
+
+  <!-- Open Graph (WhatsApp, Facebook, LinkedIn Preview) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brain Clinic">
+  <meta property="og:title" content="{% block og_title %}Brain Clinic | Autism &amp; Rehabilitation Centre{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Child-focused occupational, speech, ABA, special education, oral placement and physiotherapy in Pratap Vihar, Ghaziabad.{% endblock %}">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'clinic/images/about2.jpeg' %}{% endblock %}">
+  <meta property="og:locale" content="en_IN">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block twitter_title %}Brain Clinic | Autism &amp; Rehabilitation Centre{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}Specialized autism, developmental and rehabilitation therapies in Pratap Vihar, Ghaziabad.{% endblock %}">
+  <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'clinic/images/about2.jpeg' %}">
+
+  
+  <!-- Theme & Favicon -->
+<meta name="theme-color" content="#fff9f2">
+
+<link rel="icon" type="image/jpeg"
+      href="https://brainclinicautismrehab.com/images/logo.jpg">
+
+<link rel="shortcut icon" type="image/jpeg"
+      href="https://brainclinicautismrehab.com/images/logo.jpg">
+
+<link rel="apple-touch-icon"
+      href="https://brainclinicautismrehab.com/images/logo.jpg">
+
+  <!-- Fonts & CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'clinic/css/main.css' %}">
+  <link rel="stylesheet" href="{% static 'clinic/css/main.css' %}?v=2">
+  <link rel="stylesheet" href="{% static 'clinic/css/about.css' %}?v=2">
   {% block extra_css %}{% endblock %}
+
+  <!-- Local Medical Business Schema (Google Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "Brain Clinic - Autism & Rehabilitation Centre",
+    "url": "{{ request.scheme }}://{{ request.get_host }}/",
+    "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'clinic/images/about2.jpeg' %}",
+    "description": "Specialized care for children with autism spectrum disorder and developmental conditions, alongside physiotherapy and rehabilitation services in Pratap Vihar, Ghaziabad.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Pratap Vihar, Ghaziabad",
+      "addressRegion": "Uttar Pradesh",
+      "addressCountry": "IN"
+    },
+    "medicalSpecialty": [
+      "Occupational Therapy",
+      "Speech Therapy",
+      "Applied Behavior Analysis",
+      "Special Education",
+      "Physiotherapy",
+      "Oral Placement Therapy"
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="prog" aria-hidden="true"></div>
+
 
   {% include 'clinic/components/_topbar.html' %}
   {% include 'clinic/components/_header.html' %}

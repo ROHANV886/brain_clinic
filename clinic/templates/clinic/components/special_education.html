@@ -1,0 +1,126 @@
+{% extends "clinic/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'clinic/css/occupational_therapy.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="ot-banner">
+  <div class="ot-wrap">
+    <h1>Special Education</h1>
+    <p class="ot-breadcrumb"><a href="/">Home</a> / <span>Special Education</span></p>
+  </div>
+</section>
+
+<section class="section ot-intro">
+  <div class="ot-wrap ot-grid-2">
+    <div class="ot-photo">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpSeIIuM0Fh3NmdD-7VL9hvJ_cKs_apfqffKgZOnm86w&s=10" alt="Special Education session at Brain Clinic">    </div>
+    <div class="ot-copy">
+      <h2>Special <span>Education</span></h2>
+      <p>
+        Special Education is a structured learning approach designed to support children with developmental, learning, or behavioral challenges. It focuses on improving academic abilities, social skills, and overall cognitive growth.
+      </p>
+      <p>
+        At our center, individualized education plans are carefully developed to enhance attention span, learning skills, and classroom readiness. The approach ensures steady progress, improved confidence, and meaningful participation in daily academic activities.
+      </p>
+      <ul class="ot-points">
+        <li>Individualized learning programs</li>
+        <li>Structured skill development sessions</li>
+        <li>Supportive classroom environment</li>
+        <li>Improves academic &amp; social confidence</li>
+      </ul>
+      <p>
+        The program is guided by qualified special educators in a supportive environment, making it one of the most effective solutions for improving learning outcomes and overall development.
+      </p>
+<a href="{% url 'appointment' %}" class="btn btn-primary">
+    Book a Visit <span>↗</span>
+</a>    </div>
+  </div>
+</section>
+
+<section class="section ot-benefits">
+  <div class="ot-wrap">
+    <div class="ot-center-head">
+      <h2>Benefits &amp; When <span>Special Education</span> Is Needed</h2>
+      <p>Understanding the signs, advantages, and importance of early educational support</p>
+    </div>
+
+    <div class="ot-cards-3">
+      <article class="ot-card c-mint">
+        <h3>Key Benefits</h3>
+        <ul>
+          <li>Improves academic performance</li>
+          <li>Enhances learning abilities</li>
+          <li>Builds classroom confidence</li>
+          <li>Supports social skill growth</li>
+          <li>Encourages independent learning</li>
+        </ul>
+      </article>
+
+      <article class="ot-card c-peach">
+        <h3>Common Signs</h3>
+        <ul>
+          <li>Difficulty understanding concepts</li>
+          <li>Delayed academic progress</li>
+          <li>Poor attention and focus</li>
+          <li>Behavioral challenges in class</li>
+          <li>Learning disabilities concerns</li>
+        </ul>
+      </article>
+
+      <article class="ot-card c-blue">
+        <h3>Who Should Consider?</h3>
+        <ul>
+          <li>Children with learning difficulties</li>
+          <li>Students with attention disorders</li>
+          <li>Children with developmental delays</li>
+          <li>Students needing academic support</li>
+          <li>Children facing classroom challenges</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section ot-faq">
+  <div class="ot-wrap ot-faq-wrap">
+    <div class="ot-center-head">
+      <h2>Frequently Asked <span>Questions</span></h2>
+    </div>
+
+    <div class="ot-accordion">
+      <details open>
+        <summary>What is Special Education and how does it help? <span>+</span></summary>
+        <p>Special Education provides individualized teaching methods and structured learning plans tailored to each child's pace, helping them build academic, social, and cognitive skills with confidence.</p>
+      </details>
+
+      <details>
+        <summary>Who can benefit from Special Education? <span>+</span></summary>
+        <p>Children with learning difficulties, developmental delays, autism, ADHD, or classroom attention challenges can benefit from dedicated special education support.</p>
+      </details>
+
+      <details>
+        <summary>How are special education sessions conducted? <span>+</span></summary>
+        <p>Sessions use Individualized Education Plans (IEPs) with multi-sensory activities, visual learning aids, and step-by-step skill building in a calm, supportive setting.</p>
+      </details>
+
+      <details>
+        <summary>How long does Special Education support take? <span>+</span></summary>
+        <p>The duration varies depending on the child's learning goals and progress. Regular reviews ensure the plan evolves as the child achieves new milestones.</p>
+      </details>
+
+      <details>
+        <summary>Is Special Education safe for children? <span>+</span></summary>
+        <p>Yes, sessions are gentle, encouraging, and designed by qualified special educators to make learning stress-free and positive.</p>
+      </details>
+
+      <details>
+        <summary>How can I book a Special Education consultation? <span>+</span></summary>
+        <p>Click the "Book a Visit" button above or contact our clinic directly to schedule an educational assessment for your child.</p>
+      </details>
+    </div>
+  </div>
+</section>
+{% endblock %}

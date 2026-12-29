@@ -1,0 +1,107 @@
+/* Additive staff calendar styles; existing admin_portal.css remains unchanged. */
+#admin .ad-cal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+#admin .ad-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+#admin .ad-cal-week {
+  text-align: center;
+  padding: 8px 0;
+  color: #737373;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#admin .ad-cal-day {
+  min-height: 80px;
+  padding: 9px;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  border: 1px solid #d4d4d4;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#admin .ad-cal-day:hover,
+#admin .ad-cal-day[aria-pressed="true"] {
+  background: #262626;
+  color: #fff;
+  border-color: #262626;
+}
+
+#admin .ad-cal-day.is-today:not([aria-pressed="true"]) {
+  border-color: #171717;
+  box-shadow: inset 0 0 0 1px #171717;
+}
+
+#admin .ad-cal-count {
+  font-size: 11px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+#admin .ad-cal-day b {
+  font-size: 16px;
+}
+
+#admin .ad-cal-details {
+  margin-top: 14px;
+}
+
+#admin .ad-cal-details .ad-li {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#admin .ad-cal-details .ad-li small {
+  display: block;
+}
+
+@media (max-width: 680px) {
+  #admin .ad-cal-day {
+    min-height: 58px;
+    padding: 5px 3px;
+  }
+  #admin .ad-cal-day b {
+    font-size: 13px;
+  }
+  #admin .ad-cal-week,
+  #admin .ad-cal-count {
+    font-size: 10px;
+  }
+}
+
+:root[data-theme="dark"] #admin .ad-cal-day {
+  border-color: #737373;
+}
+
+#appointment #bookingWhatsapp[hidden] { display: none !important; }
+#admin .ad-cal-day {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#admin .ad-cal-day:hover:not([aria-pressed="true"]) {
+  background: #eeeeee;
+  color: #171717;
+}
+
+#admin .ad-cal-day[aria-pressed="true"] {
+  background: #262626;
+  color: white;
+}

@@ -21,9 +21,7 @@
       <span>✉️</span>
       <div>
         <small>EMAIL</small>
-        <a href="mailto:brainclinicrehab@gmail.com">
-          brainclinicrehab@gmail.com
-        </a>
+        <a href="mailto:brainclinicrehab@gmail.com">brainclinicrehab@gmail.com</a>
       </div>
     </div>
 
@@ -31,20 +29,16 @@
       <span>📍</span>
       <div>
         <small>VISIT US</small>
-        <p>
-          N 227 F, N Block, 1st Floor,<br>
-          Sector 12, Pratap Vihar, Ghaziabad
-        </p>
+        <p>N 227 F, N Block, 1st Floor,<br>
+          Sector 12, Pratap Vihar, Ghaziabad</p>
         <a href="https://www.google.com/maps/search/?api=1&amp;query=Brain+Clinic+Pratap+Vihar+Ghaziabad"
-           target="_blank" rel="noopener">
-          Open in Google Maps ↗
-        </a>
+           target="_blank" rel="noopener">Open in Google Maps ↗</a>
       </div>
     </div>
 
   </div>
 
-  <form class="booking-form" id="bookingForm">
+  <form class="booking-form" id="bookingForm" method="post" action="{% url 'submit_enquiry' %}">
 
     {% csrf_token %}
 
@@ -54,26 +48,21 @@
 
     <label>
       Parent / Guardian name *
-      <input name="parent" required placeholder="Your full name">
+      <input name="parent" required maxlength="120" autocomplete="name" placeholder="Your full name">
     </label>
 
     <label>
       Child / Patient name
-      <input name="patient" placeholder="Name">
+      <input name="patient" maxlength="120" placeholder="Name">
     </label>
 
     <label>
       Phone number *
-      <input name="phone"
-             required
-             type="tel"
-             pattern="[0-9+\s\-]{10,15}"
-             placeholder="10-digit mobile number">
+      <input name="phone" required type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="10-digit mobile number">
     </label>
 
     <label>
       Service you're interested in *
-
       <select name="service" required>
         <option value="">Choose a service</option>
         <option>Occupational Therapy</option>
@@ -84,7 +73,6 @@
         <option>Oral Placement Therapy</option>
         <option>Not sure — need guidance</option>
       </select>
-
     </label>
 
     <label>
@@ -94,22 +82,22 @@
 
     <label>
       Anything you'd like us to know?
-      <textarea name="message"
-                rows="3"
-                placeholder="A short note (optional)"></textarea>
+      <textarea name="message" rows="3" maxlength="2000" placeholder="A short note (optional)"></textarea>
     </label>
 
     <button class="btn btn-primary submit-btn" type="submit">
-      Send enquiry on WhatsApp <span>→</span>
+      Submit appointment enquiry <span>→</span>
     </button>
 
     <small class="form-note">
-      This form opens WhatsApp with your enquiry pre-filled.
+      Your enquiry will be sent to the clinic team. The clinic will contact you to confirm your appointment.
     </small>
 
-    <div class="form-status"
-         role="status"
-         aria-live="polite"></div>
+    <div class="form-status" role="status" aria-live="polite"></div>
+
+    <a class="text-link" id="bookingWhatsapp" href="#" target="_blank" rel="noopener noreferrer" hidden>
+      Follow up on WhatsApp ↗
+    </a>
 
   </form>
 

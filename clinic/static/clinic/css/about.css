@@ -1,50 +1,7 @@
 /* About */
-
-.intro {background:white}
-
-.intro-grid {display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:start;margin-top:20px}
-
-.intro-grid p {color:var(--muted);font-size:15px;line-height:1.9}
-
-.intro-grid .text-link {display:inline-block;margin-top:10px}
-
-.values {display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:65px}
-
-.values article {padding:23px 20px;border:1px solid #f1eee8;border-radius:20px}
-
-.value-icon {width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:17px}
-
-.peach {background:var(--peach)}
-
-.mint {background:var(--mint)}
-
-.lilac {background:var(--lilac)}
-
-.yellow {background:var(--yellow)}
-
-.values b, .values small {display:block}
-
-.values b {font:800 15px "Nunito",sans-serif}
-
-.values small {color:var(--muted);font-size:12px;margin-top:6px}
-
-.values article {transition:transform .2s ease,box-shadow .2s ease}
-
-.values article:hover {transform:translateY(-4px);box-shadow:0 12px 28px #26334212}
-
-@media(max-width:900px){
-.values {grid-template-columns:repeat(2,1fr)}
+.intro {
+  background: white;
 }
-
-@media(max-width:680px){
-.intro-grid {grid-template-columns:1fr;gap:35px}
-.values {margin-top:40px;gap:10px}
-.values article {padding:17px}
-}
-
-:root[data-theme="dark"] .intro {background:#1b232b}
-
-:root[data-theme="dark"] .values article {background:#222c35;border-color:#33414d}
 
 #about .intro-grid {
   display: grid;
@@ -54,8 +11,12 @@
   margin-top: 30px;
 }
 
+/* Doctor Photo Card */
 .about-photo {
   position: relative;
+  width: 100%;
+  max-width: 500px; /* 420px se badha kar 500px kiya */
+  margin: 0;        /* left-aligned (logo ke saath seedh mein) */
   border-radius: 26px;
   overflow: hidden;
   background: #fff;
@@ -64,12 +25,12 @@
 
 .about-photo img {
   width: 100%;
-  height: 420px;
+  height: auto;             /* fixed 360px hata diya taaki width badhne par photo na kate */
+  aspect-ratio: 4 / 3;      /* proportion mein rahega */
   object-fit: cover;
-  object-position: center;
+  object-position: 50% 45%; /* 80% ki jagah 45% — head aur desk dono balanced aayenge */
   display: block;
 }
-
 .about-doctor {
   padding: 22px;
   text-align: center;
@@ -83,6 +44,7 @@
 }
 
 .about-doctor span {
+  display: block;
   color: #bd583e;
   font-weight: 700;
   font-size: 15px;
@@ -95,6 +57,7 @@
   margin: 8px 0 0;
 }
 
+/* About Content */
 .about-content h2 {
   font-size: clamp(32px, 4vw, 52px);
   line-height: 1.15;
@@ -102,6 +65,7 @@
 }
 
 .about-content p {
+  color: var(--muted);
   font-size: 15px;
   line-height: 1.9;
   margin-bottom: 18px;
@@ -112,36 +76,114 @@
   margin-top: 10px;
 }
 
-#about .values {
+/* Values Grid */
+.values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
   margin-top: 50px;
 }
 
+.values article {
+  padding: 23px 20px;
+  border: 1px solid #f1eee8;
+  border-radius: 20px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.values article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px #26334212;
+}
+
+.value-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  margin-bottom: 17px;
+}
+
+.peach { background: var(--peach); }
+.mint { background: var(--mint); }
+.lilac { background: var(--lilac); }
+.yellow { background: var(--yellow); }
+
+.values b,
+.values small {
+  display: block;
+}
+
+.values b {
+  font: 800 15px "Nunito", sans-serif;
+}
+
+.values small {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+/* Responsive */
 @media (max-width: 900px) {
-#about .intro-grid {
+  #about .intro-grid {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 35px;
   }
-.about-photo {
-    max-width: 600px;
-    width: 100%;
-    margin: auto;
-  }
-.about-photo img {
-    height: 380px;
+
+  .values {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 600px) {
-.about-photo img {
+  .about-photo {
+    max-width: 100%;
+  }
+
+  .about-photo img {
     height: 300px;
   }
-.about-content h2 {
+
+  .about-content h2 {
     font-size: 34px;
   }
-.about-doctor h3 {
+
+  .about-doctor h3 {
     font-size: 20px;
   }
-#about .values {
+
+  .values {
     margin-top: 30px;
+    gap: 10px;
   }
+
+  .values article {
+    padding: 17px;
+  }
+}
+
+/* Dark Theme */
+:root[data-theme="dark"] .intro {
+  background: #1b232b;
+}
+
+:root[data-theme="dark"] .about-photo,
+:root[data-theme="dark"] .about-doctor {
+  background: #222c35;
+}
+
+:root[data-theme="dark"] .about-doctor h3 {
+  color: #f1f5f9;
+}
+
+:root[data-theme="dark"] .about-doctor p {
+  color: #cbd5e1;
+}
+
+:root[data-theme="dark"] .values article {
+  background: #222c35;
+  border-color: #33414d;
 }

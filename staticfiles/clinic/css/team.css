@@ -1,0 +1,129 @@
+/* Team */
+
+.team {background:#f6f3ff}
+
+.team-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+.team-card {background:white;border-radius:22px;overflow:hidden}
+
+.team-avatar {height:150px;display:grid;place-items:center;font-size:65px}
+
+.av1 {background:#ffe5d9}
+
+.av2 {background:#e2efff}
+
+.av3 {background:#e0f2e7}
+
+.av4 {background:#fff0c9}
+
+.av5 {background:#f0e7ff}
+
+.team-info {padding:20px}
+
+.team-info h3 {font-size:19px;margin-bottom:2px}
+
+.team-info>b {font-size:12px;color:#b84a34}
+
+.team-info p {font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.7}
+
+.team-card {transition:transform .2s ease,box-shadow .2s ease}
+
+.team-card:hover {transform:translateY(-4px);box-shadow:0 12px 28px #26334212}
+
+@media(max-width:900px){
+.team-grid {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:680px){
+.team-grid {grid-template-columns:1fr 1fr;gap:12px}
+.team-avatar {height:115px}
+.team-info {padding:15px}
+.team-info h3 {font-size:16px}
+}
+
+@media(max-width:390px){
+.team-grid {grid-template-columns:1fr}
+}
+
+:root[data-theme="dark"] .team {background:#1c1f2e}
+
+:root[data-theme="dark"] .team-card {background:#222c35;border-color:#33414d}
+
+:root[data-theme="dark"] .av1 {background:#3a2a26}
+
+:root[data-theme="dark"] .av2 {background:#243342}
+
+:root[data-theme="dark"] .av4 {background:#3a3522}
+
+:root[data-theme="dark"] .av5 {background:#2e2a3f}
+
+:root[data-theme="dark"] .av3 {background:#243a2f}
+
+:root[data-theme="dark"] .team-info>b {color:#f19a83}
+
+.team-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 25px 20px;
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-5px);
+}
+
+.team-card .team-avatar {
+  width: 150px;
+  height: 150px;
+  min-height: 150px;
+  border-radius: 50%;
+  border: 4px solid #168c87;
+  margin: 0 auto 20px;
+  overflow: hidden;
+  background: #ffffff;
+  padding: 0;
+  display: block;
+  box-sizing: border-box;
+}
+
+.team-card .team-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 50%;
+}
+
+.team-info {
+  padding: 10px 5px;
+  text-align: center;
+}
+
+.team-info h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.team-info b {
+  color: #168c87;
+  font-size: 15px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.team-info p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #666;
+}
+
+@media (max-width: 600px) {
+.team-card .team-avatar {
+    width: 130px;
+    height: 130px;
+    min-height: 130px;
+  }
+}

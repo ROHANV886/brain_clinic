@@ -1,16 +1,35 @@
 <header class="header">
-  <a class="brand" href="#home">
-    <span class="brand-mark">🧠</span>
-    <span><b>Brain Clinic</b><small>Autism &amp; Rehabilitation</small></span>
+  <a class="brand" href="/">
+<span class="brand-mark">
+    <img src="https://brainclinicautismrehab.com/images/logo.jpg"
+         alt="Brain Clinic Logo">
+</span>    <span><b>Brain Clinic</b><small>Autism &amp; Rehabilitation</small></span>
   </a>
   <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
   <nav class="nav">
-    <a href="#about">About</a>
-    <a href="#services">Our therapies</a>
-    <a href="#team">Our team</a>
-    <a href="#faq">FAQs</a>
-    <a href="#parent">Parent portal</a>
-    <a href="#admin">Staff login</a>
-    <a class="nav-cta" href="#appointment">Book a visit <span>↗</span></a>
+<a href="{% url 'about' %}">About</a>
+<a href="{% url 'services' %}">Our therapies</a>
+<a href="{% url 'team' %}">Our team</a>
+
+    <!-- Services Hover Dropdown -->
+    <div class="nav-dropdown">
+      <a href="/#services" class="nav-dropdown-toggle" aria-haspopup="true">
+        Services <span class="caret">▾</span>
+      </a>
+      <div class="nav-dropdown-menu" role="menu">
+        <a href="{% url 'occupational_therapy' %}">Occupational Therapy</a>
+        <a href="{% url 'speech_therapy' %}">Speech Therapy</a>
+        <a href="{% url 'aba_therapy' %}">ABA Therapy</a>
+        <a href="{% url 'special_education' %}">Special Education</a>
+        <a href="{% url 'physiotherapy' %}">Physiotherapy</a>
+        <a href="{% url 'oral_placement_therapy' %}">Oral Placement Therapy</a>
+      </div>
+    </div>
+
+    <a href="/#parent">Parent portal</a>
+    <a href="/#admin">Staff login</a>
+   <a class="nav-cta" href="{% url 'appointment' %}">
+    Book a visit <span>↗</span>
+</a>
   </nav>
 </header>

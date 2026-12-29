@@ -1,0 +1,112 @@
+{% extends "clinic/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'clinic/css/occupational_therapy.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="ot-banner">
+  <div class="ot-wrap">
+    <h1>Occupational Therapy</h1>
+    <p class="ot-breadcrumb"><a href="/">Home</a> / <span>Occupational Therapy</span></p>
+  </div>
+</section>
+
+<section class="section ot-intro">
+  <div class="ot-wrap ot-grid-2">
+    <div class="ot-photo">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKk1-G-OqwteFCpa1OYO1A0eX6xn0kS4AlgRytnPP_PA&s=10" alt="Occupational Therapy session at Brain Clinic">
+    </div>
+    <div class="ot-copy">
+      <h2>Occupational <span>Therapy</span></h2>
+      <p>
+        Occupational Therapy is a specialized and patient-focused rehabilitation service designed to help individuals regain independence in daily activities. It supports children and adults facing physical, sensory, or cognitive challenges through structured therapeutic interventions.
+      </p>
+      <p>
+        At our center, therapy sessions are carefully planned to improve motor skills, coordination, and functional abilities without causing discomfort. The approach ensures gradual progress, faster adaptation, and meaningful improvement in overall quality of life.
+      </p>
+      <ul class="ot-points">
+        <li>No surgical procedures required</li>
+        <li>Personalized therapy sessions</li>
+        <li>Safe for children &amp; adults</li>
+        <li>Improves confidence &amp; independence</li>
+      </ul>
+      <p>
+        The treatment is conducted by experienced therapists in a supportive environment, making it one of the most effective solutions for functional recovery and long-term well-being.
+      </p>
+<a href="{% url 'appointment' %}" class="btn btn-primary">
+    Book a Visit <span>↗</span>
+</a>    </div>
+  </div>
+</section>
+
+<section class="section ot-benefits">
+  <div class="ot-wrap">
+    <div class="ot-center-head">
+      <h2>Benefits &amp; When <span>Occupational Therapy</span> Is Needed</h2>
+      <p>Understanding the signs, advantages, and importance of timely therapy support</p>
+    </div>
+
+    <div class="ot-cards-3">
+      <article class="ot-card c-mint">
+        <h3>Key Benefits</h3>
+        <ul>
+          <li>Enhances daily living abilities</li>
+          <li>Improves fine &amp; gross motor skills</li>
+          <li>Supports injury rehabilitation</li>
+          <li>Encourages independent functioning</li>
+          <li>Boosts overall confidence</li>
+        </ul>
+      </article>
+
+      <article class="ot-card c-peach">
+        <h3>Common Signs</h3>
+        <ul>
+          <li>Difficulty performing daily tasks</li>
+          <li>Delayed developmental milestones</li>
+          <li>Reduced hand-eye coordination</li>
+          <li>Mobility or balance issues</li>
+          <li>Post-surgery functional limits</li>
+        </ul>
+      </article>
+
+      <article class="ot-card c-blue">
+        <h3>Who Should Consider?</h3>
+        <ul>
+          <li>Children with developmental delays</li>
+          <li>Adults recovering from injuries</li>
+          <li>Stroke rehabilitation patients</li>
+          <li>Elderly individuals needing support</li>
+          <li>People with physical disabilities</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section ot-faq">
+  <div class="ot-wrap ot-faq-wrap">
+    <div class="ot-center-head">
+      <h2>Frequently Asked <span>Questions</span></h2>
+    </div>
+
+    <div class="ot-accordion">
+      <details open>
+        <summary>What is Occupational Therapy and how does it help? <span>+</span></summary>
+        <p>Occupational Therapy helps children and adults develop, recover, or maintain the physical, sensory, and cognitive skills needed for everyday activities and independent living.</p>
+      </details>
+
+      <details>
+        <summary>Who can benefit from Occupational Therapy? <span>+</span></summary>
+        <p>Children with developmental delays, autism, or sensory processing challenges, as well as adults recovering from injuries, stroke, or surgery, can benefit from structured OT sessions.</p>
+      </details>
+
+      <details>
+        <summary>How are therapy sessions planned? <span>+</span></summary>
+        <p>Each child or patient starts with a detailed assessment, after which our therapists build a personalized, goal-oriented plan tailored to their pace and daily living needs.</p>
+      </details>
+    </div>
+  </div>
+</section>
+{% endblock %}

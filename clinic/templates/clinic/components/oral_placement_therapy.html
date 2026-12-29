@@ -1,0 +1,126 @@
+{% extends "clinic/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'clinic/css/occupational_therapy.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="ot-banner">
+  <div class="ot-wrap">
+    <h1>Oral Placement Therapy</h1>
+    <p class="ot-breadcrumb"><a href="/">Home</a> / <span>Oral Placement Therapy</span></p>
+  </div>
+</section>
+
+<section class="section ot-intro">
+  <div class="ot-wrap ot-grid-2">
+    <div class="ot-photo">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGkhz72Pzi_czn693klk8O11BqXvE6Nmh0jjrGwqw0Gw&s=10" alt="Oral Placement Therapy session at Brain Clinic">    </div>
+    <div class="ot-copy">
+      <h2>Oral Placement <span>Therapy</span></h2>
+      <p>
+        Oral Placement Therapy is a specialized intervention designed to improve speech clarity by strengthening and coordinating the muscles used for speech. It supports children and adults facing articulation and oral motor challenges.
+      </p>
+      <p>
+        At our center, therapy sessions are carefully structured to enhance jaw stability, tongue movement, lip strength, and breath control. The approach ensures steady progress, clearer speech production, and improved confidence in communication.
+      </p>
+      <ul class="ot-points">
+        <li>Non-invasive oral motor approach</li>
+        <li>Personalized muscle strengthening programs</li>
+        <li>Suitable for children &amp; adults</li>
+        <li>Improves speech clarity &amp; control</li>
+      </ul>
+      <p>
+        The therapy is conducted by trained professionals in a supportive environment, making it one of the most effective solutions for improving articulation and oral motor coordination.
+      </p>
+<a href="{% url 'appointment' %}" class="btn btn-primary">
+    Book a Visit <span>↗</span>
+</a>    </div>
+  </div>
+</section>
+
+<section class="section ot-benefits">
+  <div class="ot-wrap">
+    <div class="ot-center-head">
+      <h2>Benefits &amp; When <span>Oral Placement Therapy</span> Is Needed</h2>
+      <p>Understanding the signs, advantages, and importance of oral motor intervention</p>
+    </div>
+
+    <div class="ot-cards-3">
+      <article class="ot-card c-mint">
+        <h3>Key Benefits</h3>
+        <ul>
+          <li>Strengthens oral muscles</li>
+          <li>Improves articulation accuracy</li>
+          <li>Enhances jaw stability</li>
+          <li>Supports breath control</li>
+          <li>Builds speech confidence</li>
+        </ul>
+      </article>
+
+      <article class="ot-card c-peach">
+        <h3>Common Signs</h3>
+        <ul>
+          <li>Unclear speech sounds</li>
+          <li>Weak lip or tongue control</li>
+          <li>Drooling or poor oral control</li>
+          <li>Difficulty chewing or swallowing</li>
+          <li>Limited jaw movement</li>
+        </ul>
+      </article>
+
+      <article class="ot-card c-blue">
+        <h3>Who Should Consider?</h3>
+        <ul>
+          <li>Children with articulation delays</li>
+          <li>Individuals with oral motor weakness</li>
+          <li>Clients with feeding difficulties</li>
+          <li>Neurological condition patients</li>
+          <li>Anyone facing speech clarity issues</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section ot-faq">
+  <div class="ot-wrap ot-faq-wrap">
+    <div class="ot-center-head">
+      <h2>Frequently Asked <span>Questions</span></h2>
+    </div>
+
+    <div class="ot-accordion">
+      <details open>
+        <summary>What is Oral Placement Therapy and how does it help? <span>+</span></summary>
+        <p>Oral Placement Therapy uses targeted tactile and motor exercises to strengthen the jaw, lips, and tongue—improving both speech clarity and feeding/chewing coordination.</p>
+      </details>
+
+      <details>
+        <summary>Who can benefit from Oral Placement Therapy? <span>+</span></summary>
+        <p>Children with unclear speech, weak oral motor control, drooling, or chewing difficulties, as well as patients with neurological conditions affecting speech muscles, can benefit.</p>
+      </details>
+
+      <details>
+        <summary>How are sessions conducted? <span>+</span></summary>
+        <p>Therapists use gentle, hands-on oral motor tools and structured exercises designed to build jaw stability, lip closure, and tongue placement step by step.</p>
+      </details>
+
+      <details>
+        <summary>How long does Oral Placement Therapy take? <span>+</span></summary>
+        <p>Progress depends on the individual's oral motor strength and consistency of practice. Regular sessions combined with simple home exercises help maintain steady improvement.</p>
+      </details>
+
+      <details>
+        <summary>Is Oral Placement Therapy safe for children? <span>+</span></summary>
+        <p>Yes, it is a safe, non-invasive therapy conducted with sanitized, child-friendly tools at a pace that keeps children comfortable.</p>
+      </details>
+
+      <details>
+        <summary>How can I book a consultation? <span>+</span></summary>
+        <p>Use the "Book a Visit" button above or call our clinic directly to schedule an oral motor and speech assessment.</p>
+      </details>
+    </div>
+  </div>
+</section>
+{% endblock %}

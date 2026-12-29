@@ -1,0 +1,126 @@
+{% extends "clinic/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'clinic/css/occupational_therapy.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="ot-banner">
+  <div class="ot-wrap">
+    <h1>Speech Therapy</h1>
+    <p class="ot-breadcrumb"><a href="/">Home</a> / <span>Speech Therapy</span></p>
+  </div>
+</section>
+
+<section class="section ot-intro">
+  <div class="ot-wrap ot-grid-2">
+    <div class="ot-photo">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYM-0QAYnrwuKofPgFT2giTAQusec1hfgM2d4piSNTpA&s=10" alt="Speech Therapy session at Brain Clinic">    </div>
+    <div class="ot-copy">
+      <h2>Speech <span>Therapy</span></h2>
+      <p>
+        Speech Therapy is a specialized intervention designed to improve communication, language development, and speech clarity in children and adults. It supports individuals facing speech delays, articulation difficulties, or voice disorders.
+      </p>
+      <p>
+        At our center, therapy sessions are carefully structured to enhance pronunciation, vocabulary, fluency, and social communication skills. The approach ensures steady progress, improved confidence, and meaningful interaction in daily life.
+      </p>
+      <ul class="ot-points">
+        <li>Non-invasive therapeutic approach</li>
+        <li>Personalized communication programs</li>
+        <li>Suitable for children &amp; adults</li>
+        <li>Improves speech clarity &amp; confidence</li>
+      </ul>
+      <p>
+        The therapy is conducted by qualified speech-language professionals in a supportive environment, making it one of the most effective solutions for improving communication skills and overall development.
+      </p>
+<a href="{% url 'appointment' %}" class="btn btn-primary">
+    Book a Visit <span>↗</span>
+</a>    </div>
+  </div>
+</section>
+
+<section class="section ot-benefits">
+  <div class="ot-wrap">
+    <div class="ot-center-head">
+      <h2>Benefits &amp; When <span>Speech Therapy</span> Is Needed</h2>
+      <p>Understanding the signs, advantages, and importance of early communication support</p>
+    </div>
+
+    <div class="ot-cards-3">
+      <article class="ot-card c-mint">
+        <h3>Key Benefits</h3>
+        <ul>
+          <li>Improves speech clarity</li>
+          <li>Enhances language development</li>
+          <li>Builds communication confidence</li>
+          <li>Supports social interaction skills</li>
+          <li>Encourages expressive abilities</li>
+        </ul>
+      </article>
+
+      <article class="ot-card c-peach">
+        <h3>Common Signs</h3>
+        <ul>
+          <li>Delayed speech development</li>
+          <li>Difficulty pronouncing words</li>
+          <li>Stammering or stuttering</li>
+          <li>Limited vocabulary for age</li>
+          <li>Voice or swallowing concerns</li>
+        </ul>
+      </article>
+
+      <article class="ot-card c-blue">
+        <h3>Who Should Consider?</h3>
+        <ul>
+          <li>Children with speech delays</li>
+          <li>Individuals with articulation issues</li>
+          <li>People with stammering concerns</li>
+          <li>Stroke or neurological patients</li>
+          <li>Anyone facing communication difficulties</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section ot-faq">
+  <div class="ot-wrap ot-faq-wrap">
+    <div class="ot-center-head">
+      <h2>Frequently Asked <span>Questions</span></h2>
+    </div>
+
+    <div class="ot-accordion">
+      <details open>
+        <summary>What is Speech Therapy and how does it help? <span>+</span></summary>
+        <p>Speech Therapy focuses on improving speech clarity, language comprehension, expressive skills, and social communication for children and adults facing speech or language challenges.</p>
+      </details>
+
+      <details>
+        <summary>Who can benefit from Speech Therapy? <span>+</span></summary>
+        <p>Children with delayed speech, autism, articulation issues, or stammering, as well as adults recovering from stroke or neurological conditions, can benefit from structured speech therapy.</p>
+      </details>
+
+      <details>
+        <summary>How are speech therapy sessions conducted? <span>+</span></summary>
+        <p>Sessions are interactive and personalized, using play-based activities, visual aids, and targeted pronunciation exercises tailored to each individual's communication goals.</p>
+      </details>
+
+      <details>
+        <summary>How long does Speech Therapy take? <span>+</span></summary>
+        <p>The duration varies depending on the child's or patient's needs, age, and consistency of practice. Most families notice gradual improvement within a few weeks of regular sessions.</p>
+      </details>
+
+      <details>
+        <summary>Is Speech Therapy safe for children? <span>+</span></summary>
+        <p>Yes, speech therapy is completely non-invasive, gentle, and child-friendly. Sessions are designed to keep children engaged and comfortable while building their confidence.</p>
+      </details>
+
+      <details>
+        <summary>How can I book a Speech Therapy consultation? <span>+</span></summary>
+        <p>You can easily book an appointment using the "Book a Visit" button above or by calling our clinic directly to schedule an initial assessment.</p>
+      </details>
+    </div>
+  </div>
+</section>
+{% endblock %}

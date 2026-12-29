@@ -105,7 +105,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Kolkata'
 
 USE_I18N = True
 
@@ -125,3 +125,29 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Session Settings (Server-side database mein save hoti hain)
 
 
+# Email Configuration
+
+import os
+
+EMAIL_BACKEND = os.environ.get(
+    'CLINIC_EMAIL_BACKEND',
+    'django.core.mail.backends.console.EmailBackend'
+)
+
+EMAIL_HOST = 'smtp.gmail.com'
+
+EMAIL_PORT = 587
+
+EMAIL_USE_TLS = True
+
+EMAIL_TIMEOUT = 10
+
+EMAIL_HOST_USER = os.environ.get(
+    'CLINIC_EMAIL_USER', ''
+)
+
+EMAIL_HOST_PASSWORD = os.environ.get(
+    'CLINIC_EMAIL_PASSWORD', ''
+)
+
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER or 'no-reply@example.invalid'

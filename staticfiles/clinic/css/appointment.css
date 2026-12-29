@@ -1,0 +1,62 @@
+/* Appointment */
+
+.appointment-copy>p {color:var(--muted);font-size:15px;line-height:1.9}
+
+.appointment {background:#e7f3eb;display:grid;grid-template-columns:.9fr 1.1fr;gap:9%;align-items:start}
+
+.appointment-copy h2 span {color:#75a58d}
+
+.contact-line {display:flex;gap:15px;margin-top:25px;align-items:flex-start}
+
+.contact-line>span {width:40px;height:40px;background:#fff;border-radius:13px;display:grid;place-items:center}
+
+.contact-line small, .contact-line a, .contact-line p {display:block}
+
+.contact-line small {font-size:12px;letter-spacing:.14em;color:#4f5f58;font-weight:800}
+
+.contact-line a, .contact-line p {font-size:13px;color:var(--ink);text-decoration:none;margin:2px 0}
+
+.booking-form {background:white;padding:32px;border-radius:25px;box-shadow:0 20px 50px #31564312}
+
+.booking-form h3 {font-size:25px;margin-bottom:2px}
+
+.booking-form>p {font-size:12px;color:var(--muted)}
+
+.booking-form label {display:block;font-size:12px;font-weight:800;margin:14px 0;color:#52616a}
+
+.booking-form input, .booking-form select, .booking-form textarea {width:100%;display:block;border:1px solid #e7e9e4;background:#fcfcfa;border-radius:10px;padding:12px;margin-top:6px;font:13px "DM Sans",sans-serif;color:var(--ink);outline:none}
+
+.booking-form input:focus, .booking-form select:focus, .booking-form textarea:focus {border-color:#83b59b;box-shadow:0 0 0 3px #dff3e9}
+
+.submit-btn {width:100%;justify-content:space-between;margin-top:8px}
+
+.form-note {display:block;color:#5f6a73;font-size:12px;line-height:1.5;margin-top:12px}
+
+.form-status {font-size:12px;color:#2f6b4f;margin-top:8px}
+
+.contact-line a[target] {color:#b84a34;font-weight:700}
+
+@media(max-width:900px){
+.appointment {gap:5%}
+}
+
+@media(max-width:680px){
+.appointment {grid-template-columns:1fr;gap:35px}
+.booking-form {padding:23px}
+}
+
+:root[data-theme="dark"] .appointment {background:#17261f}
+
+:root[data-theme="dark"] .booking-form {background:#222c35;border-color:#33414d}
+
+:root[data-theme="dark"] .booking-form label {color:#b4c0c9}
+
+:root[data-theme="dark"] .booking-form input, :root[data-theme="dark"] .booking-form select, :root[data-theme="dark"] .booking-form textarea {background:#1b232b;border-color:#3a4650;color:#e9eef2}
+
+:root[data-theme="dark"] .form-note, :root[data-theme="dark"] .contact-line small {color:#9aa8b3}
+
+:root[data-theme="dark"] .contact-line>span {background:#222c35}
+
+:root[data-theme="dark"] .contact-line a[target] {color:#f19a83}
+
+:root[data-theme="dark"] .form-status {color:#7fd1a6}

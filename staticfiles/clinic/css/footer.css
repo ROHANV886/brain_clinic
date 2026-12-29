@@ -1,0 +1,30 @@
+/* Footer */
+
+.footer {background:#263747;color:#f9f7f0;padding:50px 6vw 20px}
+
+.footer .brand {color:white}
+
+.footer .brand small {color:#bdc8c5}
+
+.footer-main {display:flex;align-items:center;justify-content:space-between;gap:25px;padding-bottom:35px}
+
+.footer-main>p {font-size:12px;color:#c3cdca;max-width:300px;margin:0}
+
+.back-top {color:#fff;text-decoration:none;font-size:12px}
+
+.footer-bottom {border-top:1px solid #ffffff25;padding-top:18px;display:flex;justify-content:space-between;gap:15px;color:#b8c3c0;font-size:12px}
+
+.whatsapp-float {position:fixed;right:22px;bottom:22px;width:55px;height:55px;border-radius:50%;background:#28bd69;color:white;display:grid;place-items:center;text-decoration:none;font-size:28px;box-shadow:0 8px 25px #0002;z-index:12}
+
+.mbar {display:none}
+
+@media(max-width:680px){
+.footer-main {align-items:flex-start;flex-direction:column}
+.footer-bottom {flex-direction:column;gap:7px}
+.whatsapp-float {display:none}
+.mbar {display:flex;position:fixed;left:0;right:0;bottom:0;z-index:13;gap:8px;padding:8px 12px;background:var(--cream);border-top:1px solid #f2eae1}
+.mbar a {flex:1;text-align:center;padding:12px 6px;border-radius:30px;font:800 13px "Nunito",sans-serif;text-decoration:none;color:var(--ink);background:var(--mint)}
+.mbar .mb-book {background:#c4523b;color:#fff}
+}
+
+:root[data-theme="dark"] .mbar {border-color:#2e3a45}

@@ -1,0 +1,126 @@
+{% extends "clinic/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'clinic/css/occupational_therapy.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="ot-banner">
+  <div class="ot-wrap">
+    <h1>Physiotherapy</h1>
+    <p class="ot-breadcrumb"><a href="/">Home</a> / <span>Physiotherapy</span></p>
+  </div>
+</section>
+
+<section class="section ot-intro">
+  <div class="ot-wrap ot-grid-2">
+    <div class="ot-photo">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5RKJiAFK_22B1dvpjCuMwwIPE0BlgM0L9_dDq_K4kUw&s=10" alt="Physiotherapy session at Brain Clinic">    </div>
+    <div class="ot-copy">
+      <h2>Physio<span>therapy</span></h2>
+      <p>
+        Physiotherapy is a specialized treatment focused on restoring movement, reducing pain, and improving physical function in children and adults. It supports individuals facing injuries, muscle weakness, or mobility limitations.
+      </p>
+      <p>
+        At our center, therapy sessions are carefully structured to enhance strength, flexibility, balance, and posture. The approach ensures steady recovery, improved independence, and better physical performance in daily activities.
+      </p>
+      <ul class="ot-points">
+        <li>Non-invasive rehabilitation approach</li>
+        <li>Personalized exercise programs</li>
+        <li>Suitable for children &amp; adults</li>
+        <li>Improves mobility &amp; strength</li>
+      </ul>
+      <p>
+        The therapy is conducted by qualified physiotherapists in a supportive environment, making it one of the most effective solutions for pain relief, injury recovery, and overall physical development.
+      </p>
+<a href="{% url 'appointment' %}" class="btn btn-primary">
+    Book a Visit <span>↗</span>
+</a>    </div>
+  </div>
+</section>
+
+<section class="section ot-benefits">
+  <div class="ot-wrap">
+    <div class="ot-center-head">
+      <h2>Benefits &amp; When <span>Physiotherapy</span> Is Needed</h2>
+      <p>Understanding the signs, advantages, and importance of early physical rehabilitation</p>
+    </div>
+
+    <div class="ot-cards-3">
+      <article class="ot-card c-mint">
+        <h3>Key Benefits</h3>
+        <ul>
+          <li>Reduces pain and stiffness</li>
+          <li>Improves flexibility</li>
+          <li>Enhances muscle strength</li>
+          <li>Supports injury recovery</li>
+          <li>Promotes better posture</li>
+        </ul>
+      </article>
+
+      <article class="ot-card c-peach">
+        <h3>Common Signs</h3>
+        <ul>
+          <li>Persistent joint or muscle pain</li>
+          <li>Difficulty walking or moving</li>
+          <li>Post-surgery weakness</li>
+          <li>Sports-related injuries</li>
+          <li>Balance or posture problems</li>
+        </ul>
+      </article>
+
+      <article class="ot-card c-blue">
+        <h3>Who Should Consider?</h3>
+        <ul>
+          <li>Children with motor delays</li>
+          <li>Individuals recovering from injury</li>
+          <li>Post-surgery patients</li>
+          <li>Elderly with mobility issues</li>
+          <li>Anyone facing physical discomfort</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section ot-faq">
+  <div class="ot-wrap ot-faq-wrap">
+    <div class="ot-center-head">
+      <h2>Frequently Asked <span>Questions</span></h2>
+    </div>
+
+    <div class="ot-accordion">
+      <details open>
+        <summary>What is Physiotherapy and how does it help? <span>+</span></summary>
+        <p>Physiotherapy uses targeted exercises, manual therapy, and movement training to relieve pain, rebuild muscle strength, and restore safe, independent mobility.</p>
+      </details>
+
+      <details>
+        <summary>Who can benefit from Physiotherapy? <span>+</span></summary>
+        <p>Children with motor or developmental delays, adults recovering from injuries or surgery, and elderly individuals with balance or joint issues can benefit from physiotherapy.</p>
+      </details>
+
+      <details>
+        <summary>How are physiotherapy sessions conducted? <span>+</span></summary>
+        <p>After a physical assessment, therapists guide patients through personalized strengthening, stretching, and balance exercises at a comfortable pace.</p>
+      </details>
+
+      <details>
+        <summary>How long does Physiotherapy take? <span>+</span></summary>
+        <p>Recovery timelines depend on the condition, severity, and consistency of home exercises. Many patients begin noticing improved comfort and movement within a few sessions.</p>
+      </details>
+
+      <details>
+        <summary>Is Physiotherapy safe for children? <span>+</span></summary>
+        <p>Yes, pediatric physiotherapy is completely safe, non-invasive, and adapted to be engaging and comfortable for children.</p>
+      </details>
+
+      <details>
+        <summary>How can I book a Physiotherapy consultation? <span>+</span></summary>
+        <p>Click the "Book a Visit" button above or contact our clinic directly to schedule a physiotherapy assessment.</p>
+      </details>
+    </div>
+  </div>
+</section>
+{% endblock %}

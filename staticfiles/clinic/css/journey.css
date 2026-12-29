@@ -1,0 +1,45 @@
+/* Journey */
+
+.journey-copy>p {color:var(--muted);font-size:15px;line-height:1.9}
+
+.journey {display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:center;background:white}
+
+.journey-art {height:460px;background:#e9f4ed;border-radius:46% 54% 48% 52%;display:grid;place-items:center;position:relative}
+
+.journey-circle {width:240px;height:240px;border-radius:50%;background:#fff1c9;display:grid;place-items:center;font-size:100px;box-shadow:0 20px 50px #5d826c20}
+
+.doodle {position:absolute;font-size:50px;color:#e88e77}
+
+.d1 {top:50px;left:15%}
+
+.d2 {right:13%;top:27%;color:#a1bfae}
+
+.d3 {bottom:50px;left:23%;color:#edbd61}
+
+.steps {list-style:none;padding:0;margin:25px 0 30px}
+
+.steps li {display:flex;gap:17px;padding:13px 0;border-bottom:1px solid #eeeae4}
+
+.steps li>b {font:800 12px "Nunito",sans-serif;color:#b84a34}
+
+.steps strong, .steps small {display:block}
+
+.steps strong {font:800 14px "Nunito",sans-serif}
+
+.steps small {font-size:12px;color:var(--muted);margin-top:3px}
+
+@media(max-width:680px){
+.journey {grid-template-columns:1fr;gap:35px}
+.journey-art {height:330px;order:2}
+.journey-circle {width:190px;height:190px;font-size:80px}
+}
+
+:root[data-theme="dark"] .journey {background:#1b232b}
+
+:root[data-theme="dark"] .journey-circle {background:#3a3522}
+
+:root[data-theme="dark"] .journey-art {background:#1f3329}
+
+:root[data-theme="dark"] .steps li>b {color:#f19a83}
+
+:root[data-theme="dark"] .steps li {border-color:#2e3a45}

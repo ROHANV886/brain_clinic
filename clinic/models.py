@@ -10,6 +10,7 @@ THERAPY_CHOICES = [
     ('Not sure — need guidance', 'Not sure — need guidance'),
 ]
 
+
 class Patient(models.Model):
     name = models.CharField(max_length=120)
     age = models.CharField(max_length=30, blank=True)
@@ -48,6 +49,11 @@ class Appointment(models.Model):
     therapist = models.CharField(max_length=120, blank=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='Scheduled')
     notes = models.TextField(blank=True)
+    # Optional so existing appointments and their data remain unchanged.
+    enquiry = models.OneToOneField(
+        'Enquiry', null=True, blank=True,
+        on_delete=models.SET_NULL, related_name='booked_appointment'
+    )
 
     def __str__(self):
         return f"{self.patient} - {self.date}"
@@ -84,6 +90,8 @@ class Enquiry(models.Model):
     service = models.CharField(max_length=60, choices=THERAPY_CHOICES, blank=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='New')
     notes = models.TextField(blank=True)
+    preferred_date = models.DateField(null=True, blank=True)
+    email = models.EmailField(blank=True, default='')
 
     def __str__(self):
         return f"{self.parent} ({self.phone})"

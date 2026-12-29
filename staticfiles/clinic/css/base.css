@@ -1,0 +1,68 @@
+/* Base */
+
+:root {--ink:#263342;--muted:#65717d;--cream:#fffaf4;--peach:#ffe1d4;--mint:#dff3e9;--blue:#e2efff;--lilac:#eee6ff;--yellow:#fff1bd;--pink:#ffe5ee;--coral:#f28e78;--navy:#263747;--radius:26px}
+
+* {box-sizing:border-box}
+
+html {scroll-behavior:smooth;scroll-padding-top:90px}
+
+body {margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.65}
+
+h1, h2, h3, b, strong {font-family:"Nunito",sans-serif}
+
+h1, h2, h3, p {margin-top:0}
+
+h1 {font-size:clamp(3.2rem,6.7vw,6.5rem);line-height:.98;letter-spacing:-.055em;margin:22px 0}
+
+h2 {font-size:clamp(2.6rem,4.5vw,4.4rem);line-height:1.04;letter-spacing:-.045em;margin:15px 0 22px}
+
+h1 em, h2 span {color:#c4523b;font-style:normal}
+
+.section {padding:105px max(6vw,24px)}
+
+.text-link {color:inherit;text-decoration:none}
+
+.text-link:hover {color:#b84a34}
+
+.section-tag {font-size:12px;letter-spacing:.17em;font-weight:800;color:#5f6a73}
+
+.btn {display:inline-flex;align-items:center;gap:24px;text-decoration:none;border:0;border-radius:40px;padding:16px 23px;font:800 14px "Nunito",sans-serif;cursor:pointer;transition:.2s transform,.2s box-shadow}
+
+.btn:hover {transform:translateY(-3px);box-shadow:0 12px 24px #2633421c}
+
+.btn-primary {background:#c4523b;color:#fff}
+
+.btn-dark {background:var(--navy);color:white}
+
+.text-link {font-size:13px;font-weight:800;border-bottom:1px solid #e5a08f;padding-bottom:5px}
+
+.text-link span {margin-left:8px}
+
+.section-heading>p {color:var(--muted);font-size:15px;line-height:1.9}
+
+.section-heading {display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:40px}
+
+.section-heading>p {max-width:370px;margin-bottom:27px}
+
+:root {--hdr:rgba(255,250,244,.94);color-scheme:light}
+
+.skip {position:absolute;left:-999px;top:8px;z-index:30;background:#263747;color:#fff;padding:10px 16px;border-radius:10px}
+
+.skip:focus {left:8px}
+
+:focus-visible {outline:3px solid #c4523b;outline-offset:3px}
+
+.prog {position:fixed;top:0;left:0;height:3px;width:0;background:#c4523b;z-index:20}
+
+@media(max-width:680px){
+.section {padding:75px 6vw}
+.section-heading {display:block}
+.section-heading>p {margin-top:15px}
+body {padding-bottom:74px}
+}
+
+:root[data-theme="dark"] {--ink:#e9eef2;--muted:#a9b6c0;--cream:#161d24;--hdr:rgba(22,29,36,.94);color-scheme:dark}
+
+:root[data-theme="dark"] .section-tag {color:#9aa8b3}
+
+:root[data-theme="dark"] h1 em, :root[data-theme="dark"] h2 span {color:#f19a83}

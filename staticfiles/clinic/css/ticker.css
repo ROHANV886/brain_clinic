@@ -1,0 +1,9 @@
+/* Ticker */
+
+.ticker {overflow:hidden;background:#dff0e6;padding:17px 0;color:#526a5b;font:800 12px "Nunito",sans-serif;letter-spacing:.13em;white-space:nowrap}
+
+.ticker div {word-spacing:14px;text-align:center}
+
+.ticker b {color:#ed987f}
+
+:root[data-theme="dark"] .ticker {background:#1b2d26;color:#a9c5b6}

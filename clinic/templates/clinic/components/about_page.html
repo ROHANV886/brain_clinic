@@ -1,0 +1,10 @@
+{% extends "clinic/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'clinic/css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+  {% include "clinic/components/_about.html" %}
+{% endblock %}
