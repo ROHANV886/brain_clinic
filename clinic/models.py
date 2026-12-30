@@ -16,6 +16,7 @@ class Patient(models.Model):
     age = models.CharField(max_length=30, blank=True)
     parent = models.CharField(max_length=120)
     phone = models.CharField(max_length=20)
+    email = models.EmailField(blank=True, default='')
     therapy = models.CharField(max_length=60, choices=THERAPY_CHOICES, blank=True)
     fee = models.PositiveIntegerField(default=0)
     joined = models.DateField(null=True, blank=True)

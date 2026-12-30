@@ -3,13 +3,17 @@ import json
 import re
 from datetime import date, datetime
 
+from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.core.mail import send_mail
+from django.core.validators import validate_email
 from django.db import IntegrityError, OperationalError, transaction
 from django.http import JsonResponse
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
 from .models import Appointment, Enquiry, Patient, Therapist, THERAPY_CHOICES
-from .views import is_staff_logged_in
+from .views import is_staff_logged_in, send_appointment_email
 
 THERAPIES = {value for value, _ in THERAPY_CHOICES}
 STATUSES = {value for value, _ in Appointment.STATUS_CHOICES}
@@ -85,12 +89,17 @@ def india_phone(value):
 
 @require_http_methods(['POST'])
 def submit_enquiry(request):
-    """Public enquiry — does not automatically schedule or expose patient records."""
+    """Public enquiry — saves to DB and sends confirmation email to parent."""
     try:
         data = body(request)
         parent = field(data, 'parent', 120, True)
         child = field({'child': data.get('child') or data.get('patient') or ''}, 'child', 120)
         phone = india_phone(field(data, 'phone', 20, True))
+        email = field(data, 'email', 120, True)
+        try:
+            validate_email(email)
+        except ValidationError:
+            raise BookingError('Enter a valid email address.')
         service = field(data, 'service', 60, True)
         if service not in THERAPIES:
             raise BookingError('Choose a valid service.')
@@ -99,10 +108,36 @@ def submit_enquiry(request):
         if preferred_date and preferred_date < timezone.localdate():
             raise BookingError('Preferred date cannot be in the past.')
         notes = field({'notes': data.get('notes') or data.get('message') or ''}, 'notes', 2000)
+
         obj = Enquiry.objects.create(
             parent=parent, child=child, phone=phone,
             service=service, preferred_date=preferred_date, notes=notes, status='New'
         )
+
+        # Send confirmation email to parent/patient
+        try:
+            subject = 'Enquiry Received | Brain Clinic'
+            message = (
+                f"Dear {parent},\n\n"
+                f"Your enquiry has been submitted successfully.\n\n"
+                f"Reference ID: BC-ENQ-{obj.pk}\n"
+                f"Child / Patient: {child or 'Not provided'}\n"
+                f"Service: {service}\n"
+                f"Preferred Date: {preferred_date or 'Not provided'}\n\n"
+                f"Our clinic team will contact you shortly on {phone} to confirm your appointment.\n\n"
+                f"Regards,\n"
+                f"Brain Clinic Autism & Rehabilitation Centre"
+            )
+            send_mail(
+                subject,
+                message,
+                settings.DEFAULT_FROM_EMAIL,
+                [email],
+                fail_silently=False,
+            )
+        except Exception:
+            pass
+
         return JsonResponse({'ok': True, 'id': obj.pk}, status=201)
     except BookingError as exc:
         return error(str(exc), exc.status)
@@ -186,7 +221,9 @@ def save_record(data, existing=None, enquiry=None):
             setattr(existing, key, value)
         existing.save(update_fields=list(cleaned))
         return existing
-    return Appointment.objects.create(**cleaned, enquiry=enquiry)
+    obj = Appointment.objects.create(**cleaned, enquiry=enquiry)
+    transaction.on_commit(lambda: send_appointment_email(obj, patient))
+    return obj
 
 
 @require_http_methods(['POST'])
