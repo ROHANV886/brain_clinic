@@ -1407,7 +1407,7 @@ patients: [
             );
           }
 
-          if (k === 'appointments' || k === 'enquiries') {
+          if (k === 'appointments' || k === 'enquiries' || k === 'payments' ) {
 
             actions.push(
               btn('WhatsApp', () => whatsapp(k, r), 'sm')
@@ -1837,14 +1837,17 @@ p.onchange = () => {
 
           if (after) await after();
 
-          if (k === 'appointments' && !r?.id) {
+          if (
+  (k === 'appointments' || k === 'payments') &&
+  !r?.id
+) {
 
             const box = E('div', {
               class: 'ad-toast',
               role: 'status'
             },
 
-              'Appointment saved',
+             k === 'payments' ? 'Payment received' : 'Appointment saved',
 
               btn('Send WhatsApp', () => {
 
@@ -2325,76 +2328,107 @@ function showCalendarPopup(date) {
 
   // WHATSAPP CONFIRMATION
 
-  function whatsapp(k, r) {
+ function whatsapp(k, r) {
 
-    const p = k === 'appointments'
-      ? getPatient(r.patient)
-      : null;
+  const isPatient = k === 'appointments' || k === 'payments';
 
-    const digits = String(
+  const p = isPatient ? getPatient(r.patient) : null;
 
-      k === 'appointments'
-        ? (p?.phone || '')
-        : (r.phone || '')
-
-    ).replace(/\D/g, '');
-
-    const ph = digits.length === 10
-      ? '91' + digits
-      : digits;
-
-    if (ph.length < 11 || ph.length > 15) {
-
-      toast('No unique patient with a valid registered phone number.');
-
-      return;
-    }
-
-    const name = k === 'appointments'
-      ? p.parent
-      : r.parent;
-
-    const message =
-
-      k === 'enquiries'
-
-        ? 'Namaste ' + name +
-          ', thank you for your enquiry at Brain Clinic. ' +
-          'Please let us know a suitable time to discuss an appointment.'
-
-        : r.status === 'Cancelled'
-
-          ? 'Namaste ' + name +
-            ', your appointment on ' + r.date +
-            ' has been cancelled. Please contact Brain Clinic to reschedule.'
-
-          : r.status === 'Completed'
-
-            ? 'Namaste ' + name +
-              ', your session at Brain Clinic is completed. Thank you.'
-
-            : r.status === 'No-show'
-
-              ? 'Namaste ' + name +
-                ', please contact Brain Clinic to reschedule your missed appointment.'
-
-              : 'Namaste ' + name +
-                ', your appointment at Brain Clinic is scheduled for ' +
-                r.date +
-                (r.time ? ' at ' + r.time : '') +
-                '. Please contact us if you need to reschedule.';
-
-    window.open(
-
-      'https://wa.me/' + ph +
-      '?text=' + encodeURIComponent(message),
-
-      '_blank',
-
-      'noopener,noreferrer'
-
-    );
+  if (isPatient && !p) {
+    toast('Patient not found or duplicate patient name.');
+    return;
   }
+
+  const digits = String(
+    isPatient ? (p.phone || '') : (r.phone || '')
+  ).replace(/\D/g, '');
+
+  const ph = digits.length === 10
+    ? '91' + digits
+    : digits;
+
+  if (!/^91[6-9]\d{9}$/.test(ph)) {
+    toast('Invalid registered mobile number.');
+    return;
+  }
+
+  const name = isPatient ? p.parent : r.parent;
+
+  let message = '';
+
+  // PAYMENT CONFIRMATION
+  if (k === 'payments') {
+
+    message =
+      'Dear Parent / Guardian,\n\n' +
+      'Your payment has been successfully received.\n\n' +
+      'Amount: Rs. ' + r.amount + '\n' +
+      'Payment Mode: ' + r.mode + '\n' +
+      'Payment Date: ' + r.date + '\n\n' +
+      'Thank you for choosing Brain Clinic.\n' +
+      'Brain Clinic - Autism & Rehabilitation Centre';
+
+  }
+
+  // ENQUIRY CONFIRMATION
+  else if (k === 'enquiries') {
+
+    message =
+      'Namaste ' + name +
+      ', thank you for your enquiry at Brain Clinic. ' +
+      'Please let us know a suitable time to discuss an appointment.';
+
+  }
+
+  // CANCELLED APPOINTMENT
+  else if (r.status === 'Cancelled') {
+
+    message =
+      'Namaste ' + name +
+      ', your appointment on ' + r.date +
+      ' has been cancelled. Please contact Brain Clinic to reschedule.';
+
+  }
+
+  // COMPLETED APPOINTMENT
+  else if (r.status === 'Completed') {
+
+    message =
+      'Namaste ' + name +
+      ', your session at Brain Clinic is completed. Thank you.';
+
+  }
+
+  // MISSED APPOINTMENT
+  else if (r.status === 'No-show') {
+
+    message =
+      'Namaste ' + name +
+      ', please contact Brain Clinic to reschedule your missed appointment.';
+
+  }
+
+  // SCHEDULED APPOINTMENT
+  else {
+
+    message =
+      'Namaste ' + name +
+      ', your appointment at Brain Clinic is scheduled for ' +
+      r.date +
+      (r.time ? ' at ' + r.time : '') +
+      '. Please contact us if you need to reschedule.';
+
+  }
+
+  // OPEN WHATSAPP
+  window.open(
+    'https://wa.me/' + ph +
+    '?text=' + encodeURIComponent(message),
+    '_blank',
+    'noopener,noreferrer'
+  );
+
+}
 
   // CSV EXPORT
 
